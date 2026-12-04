@@ -8,6 +8,7 @@ import { cache } from 'react'
 import { Badge } from '@workspace/ui/components/badge'
 
 import { formatDate } from '@/lib/format'
+import { mediaSrc } from '@/lib/media'
 import { getPayloadClient } from '@/lib/payload'
 
 type Props = { params: Promise<{ slug: string }> }
@@ -33,6 +34,7 @@ export default async function PostPage({ params }: Props) {
   if (!post) notFound()
 
   const cover = typeof post.coverImage === 'object' ? post.coverImage : null
+  const coverSrc = mediaSrc(cover?.url)
 
   return (
     <article className="space-y-8">
@@ -52,12 +54,12 @@ export default async function PostPage({ params }: Props) {
           </div>
         )}
       </header>
-      {cover?.url && (
+      {coverSrc && (
         <Image
-          src={cover.url}
-          alt={cover.alt}
-          width={cover.width ?? 1200}
-          height={cover.height ?? 630}
+          src={coverSrc}
+          alt={cover?.alt ?? ''}
+          width={cover?.width ?? 1200}
+          height={cover?.height ?? 630}
           className="w-full rounded-xl object-cover"
           priority
         />

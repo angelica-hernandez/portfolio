@@ -4,6 +4,7 @@ import Image from 'next/image'
 
 import { Badge } from '@workspace/ui/components/badge'
 
+import { mediaSrc } from '@/lib/media'
 import { getPayloadClient } from '@/lib/payload'
 
 export const metadata: Metadata = { title: 'About' }
@@ -12,18 +13,20 @@ export default async function AboutPage() {
   const payload = await getPayloadClient()
   const about = await payload.findGlobal({ slug: 'about', depth: 1 })
   const photo = typeof about.photo === 'object' ? about.photo : null
+  const photoSrc = mediaSrc(photo?.url)
 
   return (
     <article className="space-y-8">
       <h1 className="text-3xl font-bold tracking-tight">{about.heading || 'About me'}</h1>
       <div className="flex flex-col gap-8 sm:flex-row">
-        {photo?.url && (
+        {photoSrc && (
           <Image
-            src={photo.url}
-            alt={photo.alt}
+            src={photoSrc}
+            alt={photo?.alt ?? ''}
             width={200}
             height={200}
             className="size-48 shrink-0 rounded-xl object-cover"
+            loading="eager"
           />
         )}
         <div className="prose prose-neutral dark:prose-invert">
