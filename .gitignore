@@ -1,0 +1,9 @@
+node_modules
+.next
+.turbo
+.sst
+.open-next
+.env
+.env*.local
+*.log
+.DS_Store
