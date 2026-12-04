@@ -11,6 +11,7 @@
     "sst": "sst"
   },
   "devDependencies": {
+    "sst": "^4.17.2",
     "turbo": "^2"
   },
   "packageManager": "pnpm@12.26.0"
