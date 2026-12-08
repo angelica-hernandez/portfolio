@@ -7,6 +7,7 @@ import { cache } from 'react'
 
 import { Badge } from '@workspace/ui/components/badge'
 
+import { Markdown } from '@/components/markdown'
 import { formatDate } from '@/lib/format'
 import { mediaSrc } from '@/lib/media'
 import { getPayloadClient } from '@/lib/payload'
@@ -65,7 +66,11 @@ export default async function PostPage({ params }: Props) {
         />
       )}
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <RichText data={post.content} />
+        {post.contentType === 'markdown' ? (
+          <Markdown>{post.markdown ?? ''}</Markdown>
+        ) : (
+          post.content && <RichText data={post.content} />
+        )}
       </div>
     </article>
   )

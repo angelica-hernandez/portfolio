@@ -1,7 +1,7 @@
 /// <reference path="./.sst/platform/config.d.ts" />
 
 /**
- * AWS deployment. `pnpm deploy` creates:
+ * AWS deployment. `pnpm run deploy` creates:
  *  - the Next.js + Payload site on Lambda behind CloudFront
  *  - an S3 bucket for images uploaded in /admin
  * The database is MongoDB Atlas; its connection string is stored as an SST secret.

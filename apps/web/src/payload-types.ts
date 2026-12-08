@@ -69,6 +69,7 @@ export interface Config {
   collections: {
     posts: Post;
     media: Media;
+    'markdown-files': MarkdownFile;
     'contact-submissions': ContactSubmission;
     users: User;
     'payload-kv': PayloadKv;
@@ -80,6 +81,7 @@ export interface Config {
   collectionsSelect: {
     posts: PostsSelect<false> | PostsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    'markdown-files': MarkdownFilesSelect<false> | MarkdownFilesSelect<true>;
     'contact-submissions': ContactSubmissionsSelect<false> | ContactSubmissionsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -139,7 +141,8 @@ export interface Post {
    */
   excerpt?: string | null;
   coverImage?: (string | null) | Media;
-  content: {
+  contentType?: ('editor' | 'markdown') | null;
+  content?: {
     root: {
       type: string;
       children: {
@@ -153,7 +156,15 @@ export interface Post {
       version: number;
     };
     [k: string]: unknown;
-  };
+  } | null;
+  /**
+   * Uploading a file replaces the markdown below with the file’s text.
+   */
+  markdownFile?: (string | null) | MarkdownFile;
+  /**
+   * Or paste markdown here. Tables use | Column | Column | syntax.
+   */
+  markdown?: string | null;
   tags?: string[] | null;
   /**
    * The URL for this item. Leave blank to generate it from the title.
@@ -171,6 +182,28 @@ export interface Post {
 export interface Media {
   id: string;
   alt: string;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "markdown-files".
+ */
+export interface MarkdownFile {
+  id: string;
+  /**
+   * Filled in from the uploaded file.
+   */
+  text?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -254,6 +287,10 @@ export interface PayloadLockedDocument {
         value: string | Media;
       } | null)
     | ({
+        relationTo: 'markdown-files';
+        value: string | MarkdownFile;
+      } | null)
+    | ({
         relationTo: 'contact-submissions';
         value: string | ContactSubmission;
       } | null)
@@ -311,7 +348,10 @@ export interface PostsSelect<T extends boolean = true> {
   title?: T;
   excerpt?: T;
   coverImage?: T;
+  contentType?: T;
   content?: T;
+  markdownFile?: T;
+  markdown?: T;
   tags?: T;
   slug?: T;
   publishedAt?: T;
@@ -325,6 +365,24 @@ export interface PostsSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "markdown-files_select".
+ */
+export interface MarkdownFilesSelect<T extends boolean = true> {
+  text?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
