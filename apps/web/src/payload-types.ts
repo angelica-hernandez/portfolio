@@ -478,6 +478,10 @@ export interface SiteSetting {
   name: string;
   tagline?: string | null;
   /**
+   * Shown behind your name and buttons on the home page. A wide photo (at least 1600px across) works best. Use JPG or PNG, not SVG.
+   */
+  heroImage?: (string | null) | Media;
+  /**
    * Used to list your public repositories on the GitHub page.
    */
   githubUsername?: string | null;
@@ -525,6 +529,7 @@ export interface About {
 export interface SiteSettingsSelect<T extends boolean = true> {
   name?: T;
   tagline?: T;
+  heroImage?: T;
   githubUsername?: T;
   socialLinks?:
     | T

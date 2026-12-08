@@ -11,6 +11,16 @@ export const SiteSettings: GlobalConfig = {
       defaultValue: 'Developer. Writer. Builder of things on the web.',
     },
     {
+      name: 'heroImage',
+      label: 'Hero background image',
+      type: 'upload',
+      relationTo: 'media',
+      admin: {
+        description:
+          'Shown behind your name and buttons on the home page. A wide photo (at least 1600px across) works best. Use JPG or PNG, not SVG.',
+      },
+    },
+    {
       name: 'githubUsername',
       type: 'text',
       admin: { description: 'Used to list your public repositories on the GitHub page.' },

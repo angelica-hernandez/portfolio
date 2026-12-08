@@ -1,12 +1,16 @@
+import Image from 'next/image'
 import Link from 'next/link'
 
 import { Button } from '@workspace/ui/components/button'
 
 import { PostCard } from '@/components/post-card'
+import { mediaSrc } from '@/lib/media'
 import { getPayloadClient, getSiteSettings } from '@/lib/payload'
 
 export default async function HomePage() {
   const settings = await getSiteSettings()
+  const hero = typeof settings.heroImage === 'object' ? settings.heroImage : null
+  const heroSrc = hero?.mimeType === 'image/svg+xml' ? null : mediaSrc(hero?.url)
   const payload = await getPayloadClient()
   const { docs: posts } = await payload.find({
     collection: 'posts',
@@ -17,16 +21,46 @@ export default async function HomePage() {
 
   return (
     <div className="space-y-16">
-      <section className="space-y-5 pt-8">
-        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Hi, I&apos;m {settings.name}.</h1>
-        {settings.tagline && <p className="max-w-2xl text-lg text-muted-foreground">{settings.tagline}</p>}
-        <div className="flex flex-wrap gap-3">
-          <Button asChild>
-            <Link href="/contact">Get in touch</Link>
-          </Button>
-          <Button asChild variant="outline">
-            <Link href="/github">See my projects</Link>
-          </Button>
+      <section
+        className={
+          heroSrc
+            ? 'relative isolate overflow-hidden rounded-2xl px-8 py-20 text-white sm:px-12 sm:py-28'
+            : 'pt-8'
+        }
+      >
+        {heroSrc && (
+          <>
+            <Image
+              src={heroSrc}
+              alt=""
+              fill
+              priority
+              sizes="(min-width: 896px) 896px, 100vw"
+              className="-z-20 object-cover"
+            />
+            {/* Darkens the photo so the text and buttons stay readable on any image. */}
+            <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/50 via-black/25 to-transparent" />
+          </>
+        )}
+        <div className="space-y-5">
+          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Hi, I&apos;m {settings.name}.</h1>
+          {settings.tagline && (
+            <p className={heroSrc ? 'max-w-2xl text-lg text-white/85' : 'max-w-2xl text-lg text-muted-foreground'}>
+              {settings.tagline}
+            </p>
+          )}
+          <div className="flex flex-wrap gap-3">
+            <Button asChild className={heroSrc ? 'bg-white text-black hover:bg-white/90' : undefined}>
+              <Link href="/about">About me</Link>
+            </Button>
+            <Button
+              asChild
+              variant="outline"
+              className={heroSrc ? 'border-white/60 bg-transparent text-white hover:bg-white/10 hover:text-white' : undefined}
+            >
+              <Link href="/contact">Get in touch</Link>
+            </Button>
+          </div>
         </div>
       </section>
 
